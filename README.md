@@ -33,6 +33,15 @@ When uploading the gerber zip files, use the default PCB settings.
 
 If you want to use a plate, there are [gerbers for FR4 plates](https://github.com/peej/lumberjack-keyboard/tree/smd-usbc/plates/gerbers). For the split plate, you will need two plates, one for each half of the keyboard.
 
+## JLCPCB assembly
+
+The [jlcpcb directory](jlcpcb) has BOM and CPL files for JLCPCB's Standard PCBA. They cover every part except the switches, the JST/Molex connectors and the MCU (U1 gets a DIP-28 socket).
+
+* `with-usb`: includes the USB-C connector, so both sides are assembled.
+* `without-usb`: top side only. Much cheaper; you solder the USB-C yourself.
+
+Regenerate them with KiCad's Python: `python3 jlcpcb/export.py`.
+
 # Construction
 
 Solder all the components onto the top side of the PCB except the USB connector which should be on the back of the board. Leave the larger components until last so that the board will lie flat upside down while you solder the resistors and capacitors.
